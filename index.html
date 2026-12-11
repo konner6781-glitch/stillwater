@@ -1,41 +1,81 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-mode="dark" data-accent="amber" data-bg="night">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Stillwater</title>
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>nova</title>
+<link rel="icon" id="fav" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="bar">
-  <a class="brand" href="./"><span class="dot"></span>Stillwater</a>
-  <input id="q" class="search" type="search" placeholder="Search" autocomplete="off">
-</header>
-<main>
-  <div class="grid" id="grid">
-    <a class="card" href="play.html?g=2048" data-name="2048"><span class="mark">2</span><span class="label">2048</span></a>
-    <a class="card" href="play.html?g=slope" data-name="slope"><span class="mark">S</span><span class="label">Slope</span></a>
-    <a class="card" href="play.html?g=wordle" data-name="wordle"><span class="mark">W</span><span class="label">Wordle</span></a>
-    <a class="card" href="play.html?g=moto3xm" data-name="moto x3m"><span class="mark">M</span><span class="label">Moto X3M</span></a>
-  </div>
-  <p class="empty" id="empty" hidden>Nothing matches that.</p>
-</main>
-<footer>Stillwater</footer>
-<script>
-const q = document.getElementById('q');
-const cards = [...document.querySelectorAll('.card')];
-const empty = document.getElementById('empty');
-q.addEventListener('input', () => {
-  const v = q.value.trim().toLowerCase();
-  let shown = 0;
-  cards.forEach(c => {
-    const hit = !v || c.dataset.name.includes(v);
-    c.hidden = !hit;
-    if (hit) shown++;
-  });
-  empty.hidden = shown > 0;
-});
-</script>
+<div class="app">
+  <aside class="side">
+    <a class="logo" href="#" data-go="home">nova</a>
+    <nav class="nav" id="nav">
+      <button data-go="home">Home</button>
+      <button data-go="play">Play</button>
+      <button data-go="apps">Apps</button>
+      <button data-go="chat">AI</button>
+      <button data-go="listen">Listen</button>
+      <button data-go="watch">Watch</button>
+      <button data-go="browse">Browse</button>
+    </nav>
+    <div class="side-foot"><button data-go="settings">Settings</button></div>
+  </aside>
+  <main class="main">
+    <section class="pane on" id="pane-home">
+      <div class="hero">
+        <h1>nova</h1>
+        <p>everything, one tab</p>
+        <form class="searchbar" id="homeForm">
+          <input id="homeQ" placeholder="Search the web..." autocomplete="off">
+          <button type="submit">Go</button>
+        </form>
+        <div class="tiles" id="tiles"></div>
+      </div>
+    </section>
+    <section class="pane" id="pane-play">
+      <div class="pane-head"><h2>Games</h2><input class="filter" id="gameQ" placeholder="search games..."></div>
+      <div class="grid" id="games"></div>
+    </section>
+    <section class="pane" id="pane-apps">
+      <div class="pane-head"><h2>Apps</h2><input class="filter" id="appQ" placeholder="find apps..."></div>
+      <div class="grid" id="apps"></div>
+    </section>
+    <section class="pane" id="pane-chat">
+      <div class="pane-head"><h2>AI</h2></div>
+      <div class="chat" id="chat"><p class="hint">How can I help today?</p></div>
+      <form class="chatbar" id="chatForm"><input id="chatQ" placeholder="Message nova" autocomplete="off"><button type="submit">Send</button></form>
+    </section>
+    <section class="pane" id="pane-listen">
+      <div class="pane-head"><h2>Listen</h2><input class="filter" id="songQ" placeholder="search songs..."></div>
+      <div class="grid small" id="songs"></div>
+      <div class="player">
+        <div class="now"><b id="nowT">Nothing playing</b><span id="nowA">pick something to play</span></div>
+        <div class="pcontrols"><button id="prev">&lsaquo;</button><button id="playBtn">&#9654;</button><button id="next">&rsaquo;</button></div>
+        <input type="range" id="seek" value="0" min="0" max="100">
+        <audio id="audio"></audio>
+      </div>
+    </section>
+    <section class="pane" id="pane-watch">
+      <div class="pane-head"><h2>Watch</h2><input class="filter" id="movieQ" placeholder="search movies..."></div>
+      <div class="grid" id="movies"></div>
+    </section>
+    <section class="pane" id="pane-browse">
+      <div class="pane-head"><h2>Browse</h2></div>
+      <form class="searchbar" id="browseForm"><input id="browseQ" placeholder="Paste a link or search"><button type="submit">Open</button></form>
+      <div class="grid small" id="proxies"></div>
+    </section>
+    <section class="pane" id="pane-settings">
+      <div class="pane-head"><h2>Settings</h2></div>
+      <div class="block"><h3>Mode</h3><div class="seg" id="modeSeg"><button data-mode="dark">Dark</button><button data-mode="light">Light</button></div></div>
+      <div class="block"><h3>Themes</h3><div class="swatches" id="accents"></div></div>
+      <div class="block"><h3>Background</h3><div class="swatches" id="bgs"></div></div>
+      <div class="block"><h3>Tab cloak</h3><p class="hint">Make nova look harmless in the tab bar.</p><div class="cloaks" id="cloaks"></div></div>
+      <div class="block row"><div><h3>Reduce effects</h3><p class="hint">Turns off blur and motion.</p></div><label class="switch"><input type="checkbox" id="reduce"><span></span></label></div>
+    </section>
+  </main>
+</div>
+<script src="app.js" defer></script>
 </body>
 </html>
