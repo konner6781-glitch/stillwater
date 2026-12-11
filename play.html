@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stillwater</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="playing">
+<header class="bar">
+  <a class="brand" href="./">&larr; Back</a>
+  <span id="title" class="ptitle"></span>
+  <button id="fs" class="ghost">Fullscreen</button>
+</header>
+<main class="stage">
+  <iframe id="frame" allowfullscreen allow="fullscreen; gamepad; autoplay; clipboard-write"></iframe>
+</main>
+<script>
+const slug = new URLSearchParams(location.search).get('g') || '2048';
+document.getElementById('title').textContent = slug;
+const frame = document.getElementById('frame');
+frame.src = 'https://raw.githack.com/3kh0/3kh0-assets/main/' + encodeURIComponent(slug) + '/index.html';
+document.getElementById('fs').addEventListener('click', () => {
+  if (frame.requestFullscreen) frame.requestFullscreen();
+});
+</script>
+</body>
+</html>
